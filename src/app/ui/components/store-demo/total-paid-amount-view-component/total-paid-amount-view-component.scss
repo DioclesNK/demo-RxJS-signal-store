@@ -1,0 +1,17 @@
+.total-paid-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  color: #0f183c;
+
+  background: linear-gradient(112deg, rgb(215, 150, 228) 0%, rgb(138, 214, 237) 50%, rgb(128, 34, 125) 100%);
+  border-radius: 0 0 10px 0;
+  height: 100%;
+
+  .amount-label {
+    font-weight: bold;
+    font-size: x-large;
+  }
+}

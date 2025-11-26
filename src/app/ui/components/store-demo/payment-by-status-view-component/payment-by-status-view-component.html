@@ -1,0 +1,11 @@
+<div class="paid-payment-container">
+  <h4>All paid payments</h4>
+
+  <div>
+    <ul>
+      @for (pay of paidPayments(); track pay.id) {
+        <li>{{ pay.reference }} {{ pay.amount }} of app: {{ pay.applicationId }}</li>
+      }
+    </ul>
+  </div>
+</div>

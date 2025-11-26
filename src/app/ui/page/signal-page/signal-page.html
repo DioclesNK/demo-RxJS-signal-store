@@ -1,0 +1,108 @@
+<div class="signal-container">
+
+  <h2>SIGNALS</h2>
+
+  <div class="grid-container">
+    <div class="value-content">
+      <p class="title">Writable signals</p>
+      <div class="signal-demo-container">
+        <p class="result" [class.highlightedA]="highlightA()">signal A: {{ numberWritableSigA() }}</p>
+        <button (click)="plusTen()">+10</button>
+        <button (click)="setSignalValue()">set to 21</button>
+        <button (click)="updateSignalValue()">update +35</button>
+      </div>
+
+      <div class="signal-demo-container">
+        <p class="result" [class.highlightedB]="highlightB()">signal B: {{ numberWritableSigB() }}</p>
+        <button (click)="plusTenSignalB()">+10</button>
+        <button (click)="setSignalBValue()">set to 456</button>
+      </div>
+    </div>
+
+    <div class="value-content">
+      <div>
+        <p class="title">Readable</p>
+        <p class="result" [class.highlightedGeneric]="highlightGeneric()">(of signal A) {{ readOnlySig() }}</p>
+      </div>
+    </div>
+
+    <div class="value-content">
+      <div>
+        <p class="title">Computed</p>
+        <p class="result" [class.highlightedGeneric]="highlightGeneric()">(of signal A) {{ stringComputedSig() }}</p>
+      </div>
+    </div>
+
+    <div class="value-content">
+      <div>
+        <p class="title">Effect</p>
+        <p>Message after updating signal is</p>
+        <p class="result" [class.highlightedGeneric]="highlightGeneric()">{{ infoMessage }}</p>
+      </div>
+    </div>
+
+    <div class="value-content">
+      <div>
+        <p class="title">Effect with untracked</p>
+        <p>Track signal A and untrack signal B:</p>
+        <p class="result" [class.highlightedGeneric]="highlightGeneric()">{{ infoMessageUntracked }}</p>
+      </div>
+    </div>
+
+    <div class="value-content">
+      <div>
+        <p class="title">LinkedSignal</p>
+        <p>Combine writable and computed signal:</p>
+        <p>Set selected payment randomly
+          <button (click)="setSelectedPayment()">Select next payment</button>
+        </p>
+        <p class="result" [class.highlightedLinked]="highlightLinked()">Selected
+          payment: {{ selectedPayment()?.reference }}</p>
+        <p class="result" [class.highlightedLinked]="highlightLinked()">Linked signal: {{ linkedPayment() }}</p>
+      </div>
+    </div>
+
+    <div class="value-content input-output-demo">
+      <div>
+        <p class="title">Input - Output - Model</p>
+        <app-parent-component></app-parent-component>
+      </div>
+    </div>
+
+    <div class="value-content">
+      <div>
+        <p class="title">Preserve immutability</p>
+        <div class="immutability-demo">
+          <div class="signals-values">
+            <p>OriginalSignal</p>
+            <ul>
+              @for (pay of paymentSignal(); track pay.id) {
+                <li>
+                  {{ pay.reference }} - {{ pay.amount }}
+                </li>
+              }
+            </ul>
+
+            <div class="linked-signal-container">
+              <p>Linked signal</p>
+              <ul>
+                @for (pay of paymentLinkedSignal(); track pay.id) {
+                  <li>
+                    {{ pay.reference }} - {{ pay.amount }}
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+
+          <div class="signals-actions">
+            <button (click)="updateWithPush()">updateWithPush</button>
+            <button (click)="updateWithCurrentPush()">updateWithNewPush</button>
+            <button (click)="updateWithSpreadOperator()">updateWithSpreadOperator</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

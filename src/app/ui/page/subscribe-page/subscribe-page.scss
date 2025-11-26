@@ -1,0 +1,24 @@
+.subscribe-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: larger;
+
+  .compo-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colonnes égales */
+    grid-template-rows: repeat(2, min(150px, auto)); /* 2 lignes automatiques */
+    gap: 10px; /* espacement entre les éléments */
+    margin: 10px;
+  }
+
+  .compo-container > * {
+    display: block; /* <app-compo-x> est inline par défaut */
+    min-height: 150px;
+    height: 100%;
+    box-sizing: border-box;
+  }
+}
+

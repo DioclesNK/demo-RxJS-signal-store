@@ -1,0 +1,17 @@
+<div class="compo-c-container">
+  <p>Paid payments !</p>
+  <button class="action-btn" (click)="getAllPaidPayments()">Refresh Paid Payments</button>
+
+  @let paidPaymentsData = (paidPayments$ | async);
+  @if (paidPaymentsData) {
+    @if (paidPaymentsData.length === 0) {
+      <p>No paid payment found!</p>
+    } @else {
+      <ul>
+        @for (pay of paidPaymentsData; track pay.id) {
+          <li>{{ pay.reference }} - {{ pay.amount }}</li>
+        }
+      </ul>
+    }
+  }
+</div>

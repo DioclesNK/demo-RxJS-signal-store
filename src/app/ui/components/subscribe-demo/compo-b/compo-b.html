@@ -1,0 +1,78 @@
+<!--
+MODIFY FIELDS OF PAYMENTS AND CHECK CHANGES IN OTHER COMPONENTS
+EXAMPLE: +100 EUR
+AND ANOTHER COMPONENT: -100 EUR
+=> check the result
+-->
+
+<div class="compo-b-container">
+  <p>Action on payments</p>
+
+  <!-- implement formControl for each payment field -->
+  <div class="payments-table">
+    <div class="header">
+      <h3>Payments</h3>
+      <div class="actions">
+        <button (click)="loadPayments()" class="action-btn">Reload</button>
+      </div>
+    </div>
+
+    @if (error()) {
+      <div>{{ error() }}</div>
+    }
+
+    @if (loading()) {
+      <div>Loading...</div>
+    } @else {
+      <table class="table">
+        <thead>
+        <tr>
+          <th>Reference</th>
+          <th>Amount (€)</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <!-- list rows -->
+          @for (pay of payments(); track pay.id) {
+            <tr>
+              @if (!isEditing(pay.id)) {
+                <td>{{ pay.reference }}</td>
+                <td>{{ pay.amount | number:'1.2-2' }}</td>
+                <td>{{ (pay.date | date:'yyyy-MM-dd') }}</td>
+                <td>{{ pay.status }}</td>
+                <td>
+                  <button (click)="edit(pay)" class="btn">Edit</button>
+                  <button (click)="delete(pay)" class="btn danger">Delete</button>
+                </td>
+              } @else {
+                <td colspan="5">
+                  <form [formGroup]="editForm" (ngSubmit)="save()">
+                    <div class="form-grid">
+                      <input formControlName="reference" placeholder="Reference"/>
+                      <input formControlName="amount" type="number" step="0.01"/>
+                      <input formControlName="date" type="date"/>
+                      <select formControlName="status">
+                        <option value="TO_PAY">TO_PAY</option>
+                        <option value="PAID">PAID</option>
+                        <option value="CANCELLED">CANCELLED</option>
+                      </select>
+                      <div class="actions">
+                        <button type="submit" class="btn">Save</button>
+                        <button type="button" class="btn" (click)="cancel()">Cancel</button>
+                      </div>
+                    </div>
+                  </form>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+
+</div>

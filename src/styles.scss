@@ -1,1 +1,55 @@
 /* You can add global styles to this file, and also import other style files */
+body {
+  background: linear-gradient(112deg, rgb(18, 24, 73) 10%, rgb(76, 25, 108) 50%, rgb(83, 12, 61) 100%) no-repeat fixed;
+  background-size: cover;
+}
+
+h1 {
+  font-size: 69px;
+  background: linear-gradient(45deg, #3f87a6, #d785ec, #f45686);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: 56px;
+  background: linear-gradient(45deg, #6bb2d1, #e7a3f8, #fa7fa4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+button {
+  margin-top: 12px;
+  max-height: 30px;
+  border: none;
+  border-radius: 10px;
+  padding: 5px;
+
+  &:hover {
+    background-color: rgba(211, 142, 226, 1.00);
+    cursor: pointer;
+    box-shadow: 4px 4px 2px 2px rgb(27, 38, 80, 0.54);
+  }
+}
+
+.action-btn {
+  background: #304691;
+  color: white;
+  padding: 2px 4px 2px 4px;
+  border-radius: 10px;
+  margin: 12px 2px 2px 2px;
+  box-shadow: 3px 3px #0f183c;
+
+  &:hover {
+    background: #1b2650;
+  }
+}
+
+.text-red-500 {
+  color: red;
+}
+
+.text-sm {
+  font-size: small;
+  text-align: end;
+}

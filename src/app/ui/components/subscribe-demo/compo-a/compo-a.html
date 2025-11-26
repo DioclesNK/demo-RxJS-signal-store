@@ -1,0 +1,62 @@
+<div class="compo-a-container">
+  <div>
+    <p>All payments</p>
+  </div>
+
+  <div>
+    <button class="action-btn" (click)="getAllPayments()">get all payments</button>
+  </div>
+
+  <div>
+    <ul>
+      @for (pay of payments; track pay.id) {
+        <li>
+          {{ pay.reference }} - {{ pay.status }}
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="add-payment-container">
+    <p><b>Add a new payment</b></p>
+    <!-- payment-form.component.html -->
+    <form [formGroup]="form" (ngSubmit)="submit()" class="max-w-md mx-auto p-4 border rounded shadow">
+      <div class="add-payment-form">
+        <div class="mb-4">
+          <label class="block font-bold mb-1">Reference </label>
+          <input formControlName="reference" class="border p-2 w-full"/>
+          @if (this.form.controls['reference'].touched && this.form.controls['reference'].invalid) {
+            <div class="text-red-500 text-sm">Reference required</div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label class="block font-bold mb-1">Amount (€) </label>
+          <input type="number" formControlName="amount" class="border p-2 w-full"/>
+          @if (this.form.controls['amount'].touched && this.form.controls['amount'].invalid) {
+            <div class="text-red-500 text-sm">Amount must be greater than 0</div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label class="block font-bold mb-1">Date </label>
+          <input type="date" formControlName="date" class="border p-2 w-full"/>
+        </div>
+
+        <div class="mb-4">
+          <label class="block font-bold mb-1">Status </label>
+          <select formControlName="status" class="border p-2 w-full">
+            <option value="TO_PAY">TO_PAY</option>
+            <option value="PAID">PAID</option>
+            <option value="CANCELLED">CANCELLED</option>
+          </select>
+        </div>
+        <button type="submit" class="action-btn">Create Payment</button>
+      </div>
+
+    </form>
+
+  </div>
+
+
+</div>

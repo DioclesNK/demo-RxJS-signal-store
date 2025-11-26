@@ -1,0 +1,21 @@
+.menu-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  font-size: x-large;
+  gap: 5px;
+  padding: 10px;
+
+  a {
+    color: #caccef;
+    padding: 5px;
+    margin: 5px;
+  }
+
+  .isActiveRoute {
+    background: linear-gradient(45deg, #5a7dca, #e3a0f4, #ed80a1);
+    border-radius: 8px;
+    color: #1b2650;
+  }
+}

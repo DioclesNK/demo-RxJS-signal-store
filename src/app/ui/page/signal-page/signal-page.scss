@@ -1,0 +1,99 @@
+.signal-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: larger;
+
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: 100%;
+    gap: 10px;
+
+    .value-content {
+      background: linear-gradient(to right, #080e23, #200120);
+      border-radius: 10px;
+      border-style: dashed;
+      border-color: #d38ee2;
+      padding: 10px 25px 10px 25px;
+      flex-grow: 1;
+    }
+
+    .signal-demo-container {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      column-gap: 5px;
+    }
+
+    .input-output-demo {
+      flex-grow: 3 !important;
+    }
+  }
+
+  .immutability-demo {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 10px;
+
+    .signals-values {
+      border-style: dotted;
+      border-radius: 6px;
+      padding: 6px;
+    }
+
+    .signals-actions {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+
+      border-style: dotted;
+      border-radius: 6px;
+      padding: 6px;
+
+    }
+  }
+
+  .highlightedA {
+    color: green;
+    border-color: green !important;
+  }
+
+  .highlightedB {
+    color: #80000f;
+    border-color: #80000f !important;
+  }
+
+  .highlightedGeneric {
+    color: #51f1f1;
+    border-color: #51f1f1 !important;
+  }
+
+  .highlightedLinked {
+    color: #ae53ff;
+    border-color: #bc51f1 !important;
+  }
+
+  .title {
+    font-size: 26px;
+    background: linear-gradient(45deg, #6bb2d1, #e7a3f8, #fa7fa4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .result {
+    border-color: #caccef;
+    border-style: solid;
+    padding: 5px;
+    border-radius: 8px;
+  }
+
+  .linked-signal-container {
+    border-top-style: dashed;
+    border-top-color: #80000f;
+  }
+}
+

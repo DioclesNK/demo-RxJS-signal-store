@@ -1,0 +1,27 @@
+<div class="parent-container">
+  <h4 class="parent-title">Parent component</h4>
+
+  <div class="content-container">
+    <div class="input-demo">
+      <p>input</p>
+      <p>Number is: {{ parentNumber() }}</p>
+      <button (click)="incrementNumber()">+12</button>
+    </div>
+
+    <div class="output-demo">
+      <p>output</p>
+      <p>Num from child: {{numFromChild}}</p>
+    </div>
+
+    <div class="model-demo">
+      <p>model</p>
+      <p>Value is {{modelNumber()}}</p>
+      <button (click)="sendToChild()">synch with child</button>
+    </div>
+  </div>
+
+  <app-child-component
+    [number]="parentNumber()"
+    (numChange)="displayChildValue($event)"
+    [(modelValue)]="modelNumber"></app-child-component>
+</div>

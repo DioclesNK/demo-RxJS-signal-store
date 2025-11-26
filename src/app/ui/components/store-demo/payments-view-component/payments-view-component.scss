@@ -1,0 +1,24 @@
+.payment-by-app-container {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  align-items: center;
+  background: linear-gradient(45deg, rgb(215, 150, 228) 0%, rgb(138, 214, 237) 50%, rgb(115, 32, 114) 100%);
+  border-radius: 0 10px 0 0;
+  height: 100%;
+  color: #0f183c;
+
+  .info-txt {
+    font-size: small;
+  }
+
+  .app-selection-list {
+    padding: 3px;
+
+    &:hover {
+      background-color: #0f183c;
+      color: white;
+      border-radius: 6px;
+    }
+  }
+}

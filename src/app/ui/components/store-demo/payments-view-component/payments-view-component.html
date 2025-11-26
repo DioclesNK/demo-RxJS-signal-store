@@ -1,0 +1,40 @@
+<div class="payment-by-app-container">
+  <h4>Payments in fct of selected application</h4>
+
+  <p>List of application<br>
+    <span class="info-txt">When clicking on an application, shows below the list of related payments</span>
+  </p>
+  <ul>
+    @for (app of applications(); track app.name) {
+      <li class="app-selection-list" (click)="selectApplication(app.id)">{{ app.name }}</li>
+    } @empty {
+      <li>There are no applications.</li>
+    }
+  </ul>
+
+  @let selectedApp = paymentsOfSelectedApp();
+  @if (selectedApp) {
+    <div>
+      @if (!selectedApp.isLoading() && !selectedApp.isError()) {
+        <h5>{{ selectedApp.selectedApplication?.name }}</h5>
+        <ul>
+          @for (payment of selectedApp.selectedApplication?.payments; track payment.id) {
+            <li>
+              {{ payment.reference }} — {{ payment.amount }} €
+            </li>
+          } @empty {
+            <li>No payments found.</li>
+          }
+        </ul>
+      }
+
+      @if (selectedApp.isLoading()) {
+        <div>Chargement...</div>
+      }
+
+      @if (selectedApp.isError()) {
+        <div>Une erreur est survenue.</div>
+      }
+    </div>
+  }
+</div>

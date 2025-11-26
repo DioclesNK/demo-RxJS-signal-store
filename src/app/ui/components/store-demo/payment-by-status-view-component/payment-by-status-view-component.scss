@@ -1,0 +1,12 @@
+.paid-payment-container {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  align-items: center;
+
+  color: #0f183c;
+
+  background: linear-gradient(50deg, rgb(27, 38, 80) 0%, rgb(138, 214, 237) 40%, rgba(215, 150, 228, 1) 100%);
+  border-radius: 0 0 0 10px;
+  height: 100%;
+}

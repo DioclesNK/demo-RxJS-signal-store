@@ -1,0 +1,43 @@
+.parent-container {
+  display: flex;
+  flex-direction: column;
+  border-style: solid;
+  border-color: #982baf;
+  padding: 5px;
+  border-radius: 8px;
+  gap: 10px;
+
+  .parent-title {
+    color: #982baf;
+    padding: 0;
+    margin: 0;
+  }
+
+  .content-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 8px;
+
+    .input-demo {
+      border-color: #489130;
+    }
+
+    .output-demo {
+      border-color: #47b5b1;
+    }
+
+    .model-demo {
+      border-color: #e66e25;
+    }
+
+    [class*='-demo'] {
+      font-size: medium;
+      border-radius: 5px;
+      border-style: dotted;
+      border-width: 1px;
+      padding: 5px;
+    }
+  }
+}

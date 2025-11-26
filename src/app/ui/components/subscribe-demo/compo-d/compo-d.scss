@@ -1,0 +1,91 @@
+.compo-d-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(112deg, rgb(215, 150, 228) 0%, rgb(138, 214, 237) 50%, rgb(128, 34, 125) 100%);
+  border-radius: 0 0 10px 0;
+  height: 100%;
+}
+
+.payments-table {
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .table {
+    width: 100%;
+  }
+
+  table th {
+    border: 2px solid #304691 !important;
+    border-radius: 10px !important;
+    background-color: #280239 !important;
+    color: white;
+  }
+
+  table th, table td {
+    border: 1px solid #1b2650;
+    padding: 8px;
+  }
+
+  .inline-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    input, select {
+      padding: 6px;
+    }
+
+    .btn {
+      padding: 6px 8px;
+    }
+  }
+
+  .btn {
+    background: #304691;
+    color: #fff;
+    border: none;
+    padding: 6px 8px;
+    margin: 2px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .btn.danger {
+    background: #c62828;
+    margin: 2px;
+  }
+}
+
+/* Ligne de formulaire dans le tableau */
+.form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-grid input,
+.form-grid select {
+  flex: 1;
+  min-width: 120px;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.form-grid .actions {
+  display: flex;
+  gap: 8px;
+}
+
+form {
+  width: 100%;
+}
+

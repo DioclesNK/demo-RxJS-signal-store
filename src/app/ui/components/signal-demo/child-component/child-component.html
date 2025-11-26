@@ -1,0 +1,20 @@
+<div class="child-container">
+  <h4 class="child-title">Child component</h4>
+
+  <div class="content-container">
+    <div class="input-demo">
+      <p>num from parent</p>
+      <span>{{ number() }}</span>
+    </div>
+
+    <div class="output-demo">
+      <p>{{ value }}</p>
+      <button (click)="sendValue()">send to parent</button>
+    </div>
+
+    <div class="model-demo">
+      <p>{{ modelValue() }}</p>
+      <button (click)="sendModelValue()">synch with parent</button>
+    </div>
+  </div>
+</div>
