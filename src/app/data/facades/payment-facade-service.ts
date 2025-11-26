@@ -44,10 +44,6 @@ export class PaymentFacadeService {
 
   // ===== API ACTIONS =====
   public createPayment(payment: Payment) {
-    if (!payment.applicationId) {
-      payment.applicationId = '1';
-    }
-
     this.paymentStore.addPayment(payment);
   }
 }

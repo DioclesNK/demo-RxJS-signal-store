@@ -34,7 +34,7 @@ export class ApplicationsViewComponent {
 
     this.paymentFacade.createPayment(payment);
 
-    this.form.reset({ date: new Date().toISOString().substring(0, 10), status: 'TO_PAY', amount: 0, reference: '' });
+    this.form.reset({ date: new Date().toISOString().substring(0, 10), status: 'TO_PAY', amount: 0, reference: '', applicationId: '1' });
     this.form.markAsUntouched();
   }
 
@@ -44,6 +44,7 @@ export class ApplicationsViewComponent {
       amount: [0, [Validators.required, Validators.min(1)]],
       date: [new Date().toISOString().substring(0, 10), Validators.required],
       status: ['TO_PAY', Validators.required],
+      applicationId: ['1', Validators.required],
     });
   }
 }
